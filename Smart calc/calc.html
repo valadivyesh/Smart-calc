@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Smart Calculator</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f7f9fb;
+    color: #222;
+    margin: 40px;
+  }
+  h1 {
+    color: #0078d7;
+    text-align: center;
+  }
+  #output {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    font-size: 1.1em;
+  }
+  button {
+    background: #0078d7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin: 5px;
+  }
+  button:hover {
+    background: #005fa3;
+  }
+</style>
+</head>
+<body>
+  <h1> Smart Calculator</h1>
+  <p>This is a menu-driven JavaScript calculator using UDF.</p>
+  <div id="output">Output will appear here...</div>
+  <br>
+  <button onclick="showMenu()">Open Calculator Menu</button>
+
+<script>
+function arithmeticCalc(num1, num2, operator) {
+  let result;
+  switch (operator) {
+    case '+': result = num1 + num2; break;
+    case '-': result = num1 - num2; break;
+    case '*': result = num1 * num2; break;
+    case '/': result = num2 !== 0 ? num1 / num2 : 'Error (divide by zero)'; break;
+    case '%': result = num1 % num2; break;
+    default: result = 'Invalid operator';
+  }
+  console.log(`Arithmetic Result: ${result}`);
+  document.getElementById('output').innerHTML = `Result: ${num1} ${operator} ${num2} = <b>${result}</b>`;
+  return result;
+}
+function square(num) {
+  const sq = num * num;
+  console.log(`Square of ${num}: ${sq}`);
+  document.getElementById('output').innerHTML = `Square of ${num} = <b>${sq}</b>`;
+  return sq;
+}
+
+function cube(num) {
+  const cb = num * num * num;
+  console.log(`Cube of ${num}: ${cb}`);
+  document.getElementById('output').innerHTML = `Cube of ${num} = <b>${cb}</b>`;
+  return cb;
+}
+function factorial(num) {
+  if (num < 0) return 'Error: Negative number';
+  if (num === 0 || num === 1) return 1;
+  return num * factorial(num - 1);
+}
+function factorialDisplay(num) {
+  const result = factorial(num);
+  console.log(`Factorial of ${num}: ${result}`);
+  document.getElementById('output').innerHTML = `Factorial of ${num} = <b>${result}</b>`;
+}
+function isEven(num) {
+  return num % 2 === 0;
+}
+function evenOddDisplay(num) {
+  const result = isEven(num) ? "Even" : "Odd";
+  console.log(`${num} is ${result}`);
+  document.getElementById('output').innerHTML = `${num} is <b>${result}</b>`;
+}
+function showMenu() {
+  let choice;
+  do {
+    choice = parseInt(prompt(` SMART CALCULATOR MENU\n
+1 ARithmetic Operation
+2 Square
+3 Cube
+4 Factorial (Recursive)
+5 Even/Odd Checker
+0 Exit\n
+Enter your choice:`));
+
+    switch (choice) {
+      case 1:
+        const n1 = parseFloat(prompt("Enter first number:"));
+        const n2 = parseFloat(prompt("Enter second number:"));
+        const op = prompt("Enter operator (+, -, *, /, %):");
+        arithmeticCalc(n1, n2, op);
+        break;
+      case 2:
+        const s = parseFloat(prompt("Enter number for square:"));
+        square(s);
+        break;
+      case 3:
+        const c = parseFloat(prompt("Enter number for cube:"));
+        cube(c);
+        break;
+      case 4:
+        const f = parseInt(prompt("Enter number for factorial:"));
+        factorialDisplay(f);
+        break;
+      case 5:
+        const e = parseInt(prompt("Enter number to check even/odd:"));
+        evenOddDisplay(e);
+        break;
+      case 0:
+        alert("Exiting Smart Calculator. Goodbye!");
+        break;
+      default:
+        alert("Invalid choice! Please try again.");
+    }
+
+  } while (choice !== 0);
+}
+</script>
+</body>
+</html>
